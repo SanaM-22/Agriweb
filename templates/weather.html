@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Weather App - Two Cards Side by Side</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background-color:  hsl(120, 27%, 94%);
+      /* background: linear-gradient(120deg, #6593db 0%, #b7cfef 100%); */
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0; padding: 0;
+      min-height: 100vh;
+    }
+     /* NAVBAR */
+
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+.navbar{
+background:#1b5e20;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 40px;
+color:white;
+}
+
+.nav-center a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+}
+
+.nav-center a:hover{
+color:#a5d6a7;
+}
+
+.nav-right{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+    nav a:hover {
+      color: #c8dbbe;
+    }
+
+    .main-row {
+      display: flex;
+      gap: 30px;
+      max-width: 950px;
+      margin: 45px auto 0 auto;
+      /* align-items: flex-start; */
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .weather-card, .forecast-card {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 6px 36px rgba(90,125,170,0.12);
+      padding: 34px 24px 24px 24px;
+      min-width: 320px;
+      min-height: 320px;
+      max-width: 400px;
+      width: 100%;
+    }
+    .forecast-card { padding-top:21px; }
+    .city-name {
+      font-size: 25px;
+      font-weight: 700;
+      color: #4668b1;
+      margin-bottom: 2px;
+    }
+    .date {
+      font-size: 14px;
+      color: #8397b7;
+      margin-bottom: 17px;
+    }
+    .big-icon {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 13px;
+    }
+    .main-temp {
+      font-size: 44px;
+      font-weight: 700;
+      color:#2573e3;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .desc {
+      text-transform: capitalize;
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #4b5563;
+    }
+    .details-grid {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 10px;
+    }
+    .detail-item {
+      flex: 0 0 110px;
+      background: #f6f8fc;
+      border-radius: 11px;
+      padding: 10px 6px 6px 6px;
+      font-size: 15px;
+      color: #60687a;
+      text-align: center;
+      letter-spacing:.1px;
+    }
+    .forecast-title {
+      text-align:left;
+      font-size: 20px;
+      font-weight: 700;
+      color: #3566ad;
+      margin-bottom: 12px;
+      margin-left: 3px;
+      letter-spacing: .2px;
+    }
+    .forecast-row {
+      display: flex;
+      align-items: center;
+      background: #fafbfe;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(90,125,170,0.06);
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      gap: 13px;
+      font-size: 17px;
+    }
+    .forecast-row img {
+      width: 36px; height: 36px; background:transparent;
+    }
+    .f-date {min-width: 96px; color: #446ac2; font-size:15px;}
+    .f-temp {font-size:19px; color:#2573e3; font-weight:600;}
+    .f-desc {font-size:15px; color:#6e768c;}
+    #error { color:#e74c3c; font-weight:500;}
+    @media (max-width:990px){
+      .main-row {flex-direction: column; align-items:center;}
+      .weather-card, .forecast-card {min-width:initial; max-width:670px;}
+    }
+    @media (max-width:570px){
+      .weather-card, .forecast-card {padding:12px 3px;}
+      .forecast-row {padding: 7px 2px; gap:6px;}
+      .f-date {min-width:65px;}
+      .detail-item{flex-basis:75px;}
+      .big-icon{width:60px;height:60px;}
+    }
+    /* Nav Style starts */
+
+  .navbar {
+    background: linear-gradient(
+        90deg,
+        #0f3d2e 0%,
+        #1b5e20 50%,
+        #0f3d2e 100%
+    );
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+/* CENTER & RIGHT LINKS */
+.nav-center a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+}
+
+.nav-center a:hover{
+color:#a5d6a7;
+}
+
+.nav-right{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+/* ACTIVE PAGE (optional but nice) */
+.nav-center a.active {
+    border-bottom: 2px solid #81c784;
+    padding-bottom: 4px;
+}
+  /* Nav Style ends */
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather" class="active"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme" >Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="main-row">
+  <div class="weather-card" id="card">
+    <div id="locate-msg" style="font-size:15px;color:#446ac2;">Detecting your location...</div>
+    <div id="error" style="display:none;"></div>
+    <div id="main" style="display:none;">
+      <div class="city-name" id="city"></div>
+      <div class="date" id="date"></div>
+      <img class="big-icon" id="icon"/>
+      <div class="main-temp" id="temp"></div>
+      <div class="desc" id="desc"></div>
+      <div class="details-grid" id="details"></div>
+      
+    </div>
+  </div>
+  <div class="forecast-card">
+    <div class="forecast-title">5-Day Forecast</div>
+    <div id="forecast"></div>
+  </div>
+</div>
+<script>
+const apiKey = "f69a0cbf193c4f1bb1f5d99822fd3f29"; 
+
+function formatDate(unixUTC, tzShift) {
+  const local = new Date((unixUTC + tzShift)*1000);
+  return local.toLocaleDateString("en-US", {weekday:'long', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+}
+function formatDay(unixUTC, tzShift) {
+  const local = new Date((unixUTC + tzShift)*1000);
+  return local.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+}
+function showError(msg) {
+  document.getElementById('locate-msg').style.display='none';
+  document.getElementById('main').style.display='none';
+  document.getElementById('error').style.display='block';
+  document.getElementById('error').textContent = msg;
+}
+function renderCurrent(data) {
+  document.getElementById('locate-msg').style.display='none';
+  document.getElementById('error').style.display='none';
+  document.getElementById('main').style.display='block';
+  document.getElementById('city').textContent = `${data.name}, ${data.sys.country}`;
+  // document.getElementById('date').textContent = formatDate(data.dt, data.timezone);
+  document.getElementById('icon').src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+  document.getElementById('temp').textContent = `${Math.round(data.main.temp)}°C`;
+  document.getElementById('desc').textContent = data.weather[0].description.replace(/^\w/, c=>c.toUpperCase());
+  document.getElementById('details').innerHTML =
+    `<div class="detail-item">🌡️ Feels like<br>${Math.round(data.main.feels_like)}°C</div>
+     <div class="detail-item">💧 Humidity<br>${data.main.humidity}%</div>
+     <div class="detail-item">🔴 Pressure<br>${data.main.pressure} hPa</div>
+     <div class="detail-item">💨 Wind<br>${data.wind.speed} m/s</div>
+     <div class="detail-item">🌫️ Visibility<br>${data.visibility/1000} km</div>`;
+}
+function renderForecast(data) {
+  const tzShift = data.city.timezone || 0;
+  let days = {};
+  data.list.forEach(item => {
+    const d = new Date((item.dt + tzShift)*1000);
+    const dayKey = d.toLocaleDateString("en-US", {year:'numeric', month:'numeric', day:'numeric'});
+    const hour = d.getHours();
+    if (!days[dayKey] || Math.abs(hour-12)<Math.abs(days[dayKey][1]-12)) days[dayKey] = [item, hour];
+  });
+
+  let html = '';
+  Object.values(days).slice(0,5).forEach(([d])=>{
+    html += `<div class="forecast-row">
+      <span class="f-date">${formatDay(d.dt, tzShift)}</span>
+      <img src="https://openweathermap.org/img/wn/${d.weather[0].icon}@2x.png" alt="icon">
+      <span class="f-temp">${Math.round(d.main.temp)}°C</span>
+      <span class="f-desc">${d.weather[0].description.replace(/^\w/, c=>c.toUpperCase())}</span>
+    </div>`;
+  });
+  document.getElementById('forecast').innerHTML = html;
+}
+function getWeather(lat, lon) {
+  fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`)
+    .then(r=>r.json())
+    .then(data=>{
+      if (data.cod!==200) throw new Error(data.message || "No weather data");
+      renderCurrent(data);
+      return fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`);
+    })
+    .then(r=>r.json())
+    .then(data=>{
+      if (!data.city || !data.list) throw new Error("Forecast unavailable");
+      renderForecast(data);
+    })
+    .catch(e=> showError("Could not fetch weather: "+e));
+}
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    pos=>getWeather(pos.coords.latitude, pos.coords.longitude),
+    ()=> showError("Unable to get location. Please allow browser access to your location.")
+  );
+} else {
+  showError("Geolocation not supported in your browser.");
+}
+</script>
+{% include 'chatbot.html' %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Weather App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background: linear-gradient(120deg, #749ddb 0%, #b1c9ef 100%);
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0; padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 480px;
+      margin: 40px auto 0 auto;
+    }
+    .weather-card {
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 6px 36px rgba(90,125,170,0.13);
+      padding: 34px 24px 24px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .city-name {
+      font-size: 25px;
+      font-weight: 700;
+      color: #446ac2;
+      margin-bottom: 2px;
+    }
+    .date {
+      font-size: 14px;
+      color: #8397b7;
+      margin-bottom: 17px;
+    }
+    .big-icon {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 11px;
+    }
+    .main-temp {
+      font-size: 44px;
+      font-weight: 700;
+      color:#2793e3;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .desc {
+      text-transform: capitalize;
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #4b5563;
+    }
+    .details-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .detail-item {
+      flex: 0 0 110px;
+      background: #eff3fb;
+      border-radius: 11px;
+      padding: 10px 6px 6px 6px;
+      font-size: 15px;
+      color: #60687a;
+      text-align: center;
+    }
+    .forecast-title {
+      text-align:left;
+      font-size: 20px;
+      font-weight: 700;
+      color: #3566ad;
+      margin-bottom: 15px;
+      margin-left: 3px;
+      letter-spacing: .2px;
+    }
+    .forecast-row {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 18px rgba(90,125,170,0.07);
+      margin-bottom: 11px;
+      padding: 12px 16px;
+      gap: 17px;
+      font-size: 17px;
+    }
+    .forecast-row img {
+      width: 40px; height: 40px;
+    }
+    .f-date {min-width: 102px; color: #446ac2; font-size:16px;}
+    .f-temp {font-size:20px; color:#2793e3; font-weight:600;}
+    .f-desc {font-size:15px; color:#6e768c;}
+    @media (max-width:520px) {
+      .container{max-width:98%;}
+      .weather-card, .forecast-row {padding:18px 6px;}
+      .details-grid {gap:8px;}
+      .detail-item {flex-basis:75px;}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="weather-card" id="card">
+    <div id="locate-msg" style="font-size:15px;color:#446ac2;">Detecting your location...</div>
+    <div id="error" style="display:none; color:#e74c3c; font-weight:500;"></div>
+    <div id="main" style="display:none;">
+      <div class="city-name" id="city"></div>
+      <div class="date" id="date"></div>
+      <img class="big-icon" id="icon"/>
+      <div class="main-temp" id="temp"></div>
+      <div class="desc" id="desc"></div>
+      <div class="details-grid" id="details"></div>
+    </div>
+  </div>
+  <div class="forecast-title">5-Day Forecast</div>
+  <div id="forecast"></div>
+</div>
+<script>
+const apiKey = ; // <-- Replace with your API key
+
+function formatDate(unixUTC, tzShift) {
+  // unixUTC in seconds, tzShift in seconds
+  const local = new Date((unixUTC + tzShift)*1000);
+  return local.toLocaleDateString("en-US", {weekday:'long', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+}
+function formatDay(unixUTC, tzShift) {
+  const local = new Date((unixUTC + tzShift)*1000);
+  return local.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+}
+function showError(msg) {
+  document.getElementById('locate-msg').style.display='none';
+  document.getElementById('main').style.display='none';
+  document.getElementById('error').style.display='block';
+  document.getElementById('error').textContent = msg;
+}
+function renderCurrent(data) {
+  document.getElementById('locate-msg').style.display='none';
+  document.getElementById('error').style.display='none';
+  document.getElementById('main').style.display='block';
+  document.getElementById('city').textContent = `${data.name}, ${data.sys.country}`;
+  document.getElementById('date').textContent = formatDate(data.dt, data.timezone);
+  document.getElementById('icon').src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@4x.png`;
+  document.getElementById('temp').textContent = `${Math.round(data.main.temp)}°C`;
+  document.getElementById('desc').textContent = data.weather[0].description.replace(/^\w/, c=>c.toUpperCase());
+  document.getElementById('details').innerHTML =
+    `<div class="detail-item">🌡️ Feels like<br>${Math.round(data.main.feels_like)}°C</div>
+     <div class="detail-item">💧 Humidity<br>${data.main.humidity}%</div>
+     <div class="detail-item">🔴 Pressure<br>${data.main.pressure} hPa</div>
+     <div class="detail-item">💨 Wind<br>${data.wind.speed} m/s</div>
+     <div class="detail-item">🌫️ Visibility<br>${data.visibility/1000} km</div>`;
+}
+
+function renderForecast(data, tzShift) {
+  // Get one forecast per day: closest to 12pm local
+  let days = {};
+  data.list.forEach(item => {
+    const d = new Date((item.dt + data.city.timezone)*1000);
+    const dayKey = d.toLocaleDateString("en-US", {year:'numeric', month:'numeric', day:'numeric'});
+    // Pick one time around midday
+    const hour = d.getHours();
+    if (!days[dayKey] || Math.abs(hour-12)<Math.abs(days[dayKey][1]-12)) days[dayKey] = [item, hour];
+  });
+
+  let html = '';
+  Object.values(days).slice(0,5).forEach(([d])=>{
+    html += `<div class="forecast-row">
+      <span class="f-date">${formatDay(d.dt, data.city.timezone)}</span>
+      <img src="<https://openweathermap.org/img/wn/${d.weather>[0].icon}@4x.png" alt="icon">
+      <span class="f-temp">${Math.round(d.main.temp)}°C</span>
+      <span class="f-desc">${d.weather[0].description.replace(/^\w/, c=>c.toUpperCase())}</span>
+    </div>`;
+  });
+  document.getElementById('forecast').innerHTML = html;
+}
+
+// Detect location & fetch data
+function getWeather(lat, lon) {
+  // Current
+  fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`)
+    .then(r=>r.json())
+    .then(data=>{
+      if (data.cod!==200) throw new Error(data.message || "No weather data");
+      renderCurrent(data);
+      // Forecast
+      return fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`);
+    })
+    .then(r=>r.json())
+    .then(data=>{
+      if (!data.city || !data.list) throw new Error("Forecast unavailable");
+      renderForecast(data, data.city.timezone||0);
+    })
+    .catch(e=> showError("Could not fetch weather: "+e));
+}
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    pos=>getWeather(pos.coords.latitude, pos.coords.longitude),
+    ()=> showError("Unable to get location. Please allow browser access to your location.")
+  );
+} else {
+  showError("Geolocation not supported in your browser.");
+}
+</script>
+</body>
+</html>
+
+ -->

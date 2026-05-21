@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard – Add Scheme</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .admin-navbar {
+      background: linear-gradient(90deg, #1b5e20, #2e7d32);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .admin-navbar h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logout-btn {
+      text-decoration: none;
+      color: #fff;
+      background: #c62828;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #b71c1c;
+    }
+
+    /* DASHBOARD CONTAINER */
+    .dashboard-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      padding: 0 16px;
+    }
+
+    .dashboard-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 30px 26px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.15);
+    }
+
+    .dashboard-card h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #1b5e20;
+      font-size: 1.4rem;
+    }
+
+    /* FORM */
+    .dashboard-card input,
+    .dashboard-card textarea {
+      width: 100%;
+      padding: 10px 8px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 1px solid #cfd8dc;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .dashboard-card textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .dashboard-card input:focus,
+    .dashboard-card textarea:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 0 2px #c8e6c9;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(46,125,50,0.35);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #607d8b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN NAVBAR -->
+  <div class="admin-navbar">
+    <h2>🌾 Admin Dashboard</h2>
+    <a href="/admin-logout" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- DASHBOARD CONTENT -->
+  <div class="dashboard-container">
+    <div class="dashboard-card">
+      <h3>Add Government Scheme</h3>
+
+      <input type="text" id="title" placeholder="Scheme Title">
+      <textarea id="desc" placeholder="Short Description"></textarea>
+      <input type="url" id="link" placeholder="Official Govt Website URL">
+
+      <button class="add-btn" onclick="addScheme()">Add Scheme</button>
+
+      <div class="footer-note">
+        Ensure details are correct before submitting
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script>
+    
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+  authDomain: "agriweb-3be1b.firebaseapp.com",
+  databaseURL: "https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "agriweb-3be1b",
+  storageBucket: "agriweb-3be1b.firebasestorage.app",
+  messagingSenderId: "965635086586",
+  appId: "1:965635086586:web:3dfb3b4be102195adb1143",
+  measurementId: "G-4V6MYGBVPM"
+};
+
+    firebase.initializeApp(firebaseConfig);
+
+    function addScheme() {
+      const title = document.getElementById("title").value;
+      const desc = document.getElementById("desc").value;
+      const link = document.getElementById("link").value;
+
+      if (!title || !desc || !link) {
+        alert("Fill all fields");
+        return;
+      }
+
+      firebase.database().ref("schemes").push({
+        title: title,
+        shortDesc: desc,
+        link: link
+      });
+
+      alert("Scheme added successfully!");
+
+      document.getElementById("title").value = "";
+      document.getElementById("desc").value = "";
+      document.getElementById("link").value = "";
+    }
+  </script>
+
+</body>
+</html>

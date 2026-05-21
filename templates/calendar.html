@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wide Journal Calendar with Labels & Journal Field</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; }
+ 
+  
+  #calendar-wrap {
+  max-width: 1100px;
+  margin: 56px auto 30px auto;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 6px 38px 0 rgba(80,150,255,0.10), 0 2px 6px #dadada;
+  border: 1.1px solid #e3eaf4;
+  padding: 34px 38px 22px 38px;
+}
+
+#monthYear {
+  text-align: center;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+#monthLabel {
+  font-size: 2.1rem;
+  color: #2866ba;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 22px;
+  background: linear-gradient(90deg, #e5eeff 30%, #fafdff 100%);
+  border-radius: 13px;
+}
+
+#monthYear button {
+  background: #266ded;
+  color: #fff;
+  border: none;
+  outline: none;
+  border-radius: 7px;
+  padding: 12px 23px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 12px #e1e9fd;
+  transition: background 0.2s, transform 0.1s;
+  cursor: pointer;
+}
+#monthYear button:active {
+  background: #0441b4;
+  transform: scale(0.97);
+}
+#monthYear button:hover {
+  background: #3886fd;
+}
+
+
+
+  #monthYear { text-align: center; margin-bottom: 16px; font-size: 1.21rem; }
+  table { width: 100%; background: #fff; border-radius: 16px; box-shadow: 0 3px 16px #e3e3ee; }
+  th { color: #666; padding: 14px 0; font-weight: 600; font-size: 1.07em; }
+  td { min-width: 124px; height: 76px; vertical-align: top; border-radius: 17px; padding: 6px 8px 6px 8px; position: relative; cursor: pointer; }
+  td:hover { background: #e5f3ff; box-shadow: 0 1px 6px #e7eaed; }
+  .labels { margin-top: 3px; min-height: 22px; }
+  .label { display: inline-block; background: #57a3fa; color: #fff; font-size: 14px; border-radius: 9px; padding: 3px 12px; margin: 2px 5px 0 0; white-space: nowrap; }
+  .label.green { background: #36cf92; }
+  .label.blue { background: #4186fa; }
+  .label.purple { background: #ae67fa; }
+  .label.orange { background: #fbbc04; color: #fff; }
+  .today { border: 2.5px solid #3689ec; background: #fefdf8; }
+  .empty { background: #f7f8fc; }
+  td > span { font-size: 1.05em; font-weight: 600; }
+  #entryModal { display: none; position: fixed; top: 0; left: 0; width:100vw; height:100vh; background: rgba(0,0,0,0.12); justify-content: center; align-items: center; z-index: 10; }
+  #modalBox { background: #fff; padding: 32px 40px 16px 40px; border-radius: 17px; box-shadow: 0 6px 30px #bce; min-width: 370px; max-width: 98vw; }
+  #modalTitle { font-size: 1.21rem; font-weight: 600; margin-bottom: 7px;}
+  #modalLabels {margin-bottom: 8px;}
+  #modalLabels .label {font-size: 13px;}
+  #modalLabels button {font-size: 12px;}
+  #labelInput {width:65%; margin-right:4px; padding:4px;}
+  #journalText {width:95%; min-height:62px; margin:8px 0 8px 0; font-size:15px; border-radius:8px; border:1.2px solid #b7d8fd; padding:7px;}
+  #modalBtns {margin-top:11px;}
+  #modalBtns button {margin-right:8px; padding:5px 15px; font-size:14px;}
+
+    /* Nav Style starts */
+
+  .navbar {
+    background: linear-gradient(
+        90deg,
+        #0f3d2e 0%,
+        #1b5e20 50%,
+        #0f3d2e 100%
+    );
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+/* CENTER & RIGHT LINKS */
+.nav-center a,
+.nav-right a {
+    color: #f1f8f4;
+    text-decoration: none;
+    margin: 0 16px;
+    font-weight: 600;
+    font-size: 1.07rem;
+    letter-spacing: 0.3px;
+    transition: color 0.25s, border-bottom 0.25s;
+}
+
+.nav-center a:hover,
+.nav-right a:hover {
+    color: #81c784;
+}
+
+/* ACTIVE PAGE (optional but nice) */
+.nav-center a.active {
+    border-bottom: 2px solid #81c784;
+    padding-bottom: 4px;
+}
+  /* Nav Style ends */
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar" class="active">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+
+<div id="calendar-wrap">
+  <div id="monthYear">
+    <button onclick="changeMonth(-1)">&#8592; Prev</button>
+    <span id="monthLabel"></span>
+    <button onclick="changeMonth(1)">Next &#8594;</button>
+  </div>
+  <table id="calendar"></table>
+</div>
+<!-- Modal for entry editing -->
+<div id="entryModal">
+  <div id="modalBox">
+    <div id="modalTitle"></div>
+    <textarea id="journalText" placeholder="Write journal for this date..."></textarea>
+    <div id="modalLabels"></div>
+    <input type="text" id="labelInput" placeholder="Add new label">
+    <button onclick="addLabel()">Add Label</button>
+    <div id="modalBtns">
+      <button onclick="saveEntry()">Save</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.2.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.2.0/firebase-database-compat.js"></script>
+<script>
+  // REPLACE with your Firebase project config:
+const firebaseConfig = {
+  apiKey: "AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+  authDomain: "agriweb-3be1b.firebaseapp.com",
+  databaseURL: "https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "agriweb-3be1b",
+  storageBucket: "agriweb-3be1b.firebasestorage.app",
+  messagingSenderId: "965635086586",
+  appId: "1:965635086586:web:3dfb3b4be102195adb1143",
+  measurementId: "G-4V6MYGBVPM"
+};
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  const userId = "user1"; // Replace with real user identification
+  let currentDate = new Date();
+  let selectedDateStr = "";
+  let labelsForModal = [];
+  let journalForModal = "";
+
+  function pad(n) { return (n<10?'0':'')+n; }
+  function getMonthDays(year, month) { return new Date(year, month+1, 0).getDate(); }
+  function getFirstDay(year, month) { return new Date(year, month, 1).getDay(); }
+
+  function changeMonth(diff) {
+    currentDate.setMonth(currentDate.getMonth() + diff);
+    loadCalendar();
+  }
+
+  function dateStr(year, month, day) {
+    return `${year}-${pad(month)}-${pad(day)}`;
+  }
+
+  function loadCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth() + 1;
+    document.getElementById('monthLabel').textContent =
+      `${currentDate.toLocaleString('default', {month: 'long'})} ${year}`;
+    db.ref(`journals/${userId}/${year}-${pad(month)}`).once('value')
+      .then(snap => {
+        const journalByDate = snap.val() || {};
+        renderCalendar(year, month, journalByDate);
+      });
+  }
+
+  function renderCalendar(year, month, journalByDate) {
+    const calendar = document.getElementById('calendar');
+    calendar.innerHTML = "";
+    const header = document.createElement("tr");
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => {
+      const th = document.createElement("th");
+      th.textContent = d;
+      header.appendChild(th);
+    });
+    calendar.appendChild(header);
+
+    const daysInMonth = getMonthDays(year, month-1);
+    const firstDay = getFirstDay(year, month-1);
+    let dayNum = 1;
+    for(let row=0; row<6; ++row) {
+      const tr = document.createElement("tr");
+      for(let col=0; col<7; ++col) {
+        const td = document.createElement("td");
+        if ((row === 0 && col < firstDay) || dayNum > daysInMonth) {
+          td.classList.add('empty');
+        } else {
+          const ymd = dateStr(year, month, dayNum);
+          td.setAttribute("data-date", ymd);
+          td.onclick = () => openModal(ymd, journalByDate[ymd]);
+          if (isToday(year, month, dayNum)) td.classList.add("today");
+          const labelsArr = journalByDate[ymd]?.labels || [];
+          td.innerHTML = `<span>${dayNum}</span><div class='labels'>${labelHTML(labelsArr)}</div>`;
+          dayNum++;
+        }
+        tr.appendChild(td);
+      }
+      calendar.appendChild(tr);
+      if(dayNum > daysInMonth) break;
+    }
+  }
+  function labelHTML(labels) {
+    if (!labels) return "";
+    let html = "";
+    labels.forEach((lab,i) => {
+      let colorClass = ["green","blue","purple","orange",""][i%5];
+      html += `<span class="label ${colorClass}">${lab}</span>`;
+    });
+    return html;
+  }
+  function isToday(y,m,d) {
+    const now = new Date();
+    return now.getFullYear() == y && (now.getMonth()+1)==m && now.getDate()==d;
+  }
+
+  // Modal Logic
+  function openModal(dateStr, entryObj) {
+    selectedDateStr = dateStr;
+    labelsForModal = entryObj?.labels ? [...entryObj.labels] : [];
+    journalForModal = entryObj?.journal || "";
+    document.getElementById("entryModal").style.display = "flex";
+    document.getElementById("modalTitle").textContent = `Entry for ${dateStr}`;
+    document.getElementById("journalText").value = journalForModal;
+    renderModalLabels();
+    document.getElementById("labelInput").value = "";
+  }
+  function closeModal() {
+    document.getElementById("entryModal").style.display = "none";
+  }
+  function renderModalLabels() {
+    const modalLabels = document.getElementById("modalLabels");
+    modalLabels.innerHTML = "";
+    labelsForModal.forEach((lab,i) => {
+      let colorClass = ["green","blue","purple","orange",""][i%5];
+      const span = document.createElement('span');
+      span.className = `label ${colorClass}`;
+      span.textContent = lab;
+      // Remove button
+      const remBtn = document.createElement('button');
+      remBtn.textContent = 'x';
+      remBtn.style.marginLeft = "5px";
+      remBtn.onclick = e => {
+        e.stopPropagation();
+        labelsForModal.splice(i,1); renderModalLabels();
+      };
+      span.appendChild(remBtn);
+      modalLabels.appendChild(span);
+    });
+  }
+  function addLabel() {
+    const val = document.getElementById("labelInput").value.trim();
+    if(val && !labelsForModal.includes(val)) {
+      labelsForModal.push(val);
+      renderModalLabels();
+      document.getElementById("labelInput").value = "";
+    }
+  }
+  function saveEntry() {
+    // Store both journal and labels under year-month/day
+    const [year, month, day] = selectedDateStr.split('-');
+    const journalText = document.getElementById("journalText").value.trim();
+    db.ref(`journals/${userId}/${year}-${month}/${selectedDateStr}`).set({
+      labels: labelsForModal,
+      journal: journalText
+    }).then(() => { closeModal(); loadCalendar(); });
+  }
+  // Initial calendar
+  loadCalendar();
+</script>
+{% include 'chatbot.html' %}
+</body>
+</html>

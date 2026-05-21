@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Government Schemes for Farmers</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(125deg,#f9fdf2 30%,#e6f2ff 100%);
+    }
+    
+    /* Navigation bar styling start */
+    
+
+     /* Navigation bar styling end */
+    .schemes-header {
+      color: #22543d;
+      font-weight: 800;
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      text-align: center;
+      margin: 40px 0 10px 0;
+    }
+    .scheme-list {
+      display: flex; flex-wrap: wrap; gap: 2vw 2vw; justify-content: center;
+      width: 96vw; max-width: 1200px; margin: 0 auto;
+    }
+    .scheme-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 30px #22543d18;
+      width: 330px; min-width: 220px; max-width: 370px;
+      display: flex; flex-direction: column;
+      margin-bottom: 18px;
+      padding: 26px 22px 18px 22px;
+      transition: box-shadow 0.26s;
+    }
+    .scheme-card:hover { box-shadow: 0 12px 40px #22543d33;}
+    .scheme-title {
+      color: #276642;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 0.4em;
+    }
+    .scheme-desc {
+      font-size: 1rem; color: #3c554a;
+      margin-bottom: 1em;
+      min-height: 52px;
+    }
+    .apply-btn {
+      margin-top: auto;
+      background: linear-gradient(90deg,#379a54,#9bc86d);
+      border: none; color: #fff; font-weight: 700;
+      cursor: pointer; padding: 11px 0;
+      border-radius: 8px; font-size: 1.09rem;
+      transition: background 0.18s;
+      box-shadow: 0 1.5px 6px #aad6a040;
+    }
+    .apply-btn:hover { background: linear-gradient(90deg,#226c35,#c0e092);}
+    @media (max-width:800px) {
+      .scheme-list { gap: 4vw 2vw;}
+      .scheme-card {width: 94vw; max-width: 370px;}
+    }
+     .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2e7d32;
+    padding: 10px 20px;
+}
+
+.navbar {
+    background: linear-gradient(
+        90deg,
+        #0f3d2e 0%,
+        #1b5e20 50%,
+        #0f3d2e 100%
+    );
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+/* CENTER & RIGHT LINKS */
+.nav-center a,
+.nav-right a {
+    color: #f1f8f4;
+    text-decoration: none;
+    margin: 0 16px;
+    font-weight: 600;
+    font-size: 1.07rem;
+    letter-spacing: 0.3px;
+    transition: color 0.25s, border-bottom 0.25s;
+}
+.marketplace-header{
+color:#2e7d32;
+font-weight:800;
+font-size:2.1rem;
+margin-top:20px;
+text-align:center;
+}
+
+.nav-center a:hover,
+.nav-right a:hover {
+    color: #81c784;
+}
+
+/* ACTIVE PAGE (optional but nice) */
+.nav-center a.active {
+    border-bottom: 2px solid #81c784;
+    padding-bottom: 4px;
+}
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme" class="active">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+
+    <!-- Navigation End -->
+
+  
+
+
+  <div class="schemes-header">🌾 Government Schemes for Farmers</div>
+  <div class="scheme-list" id="schemeList"></div>
+ 
+
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+  authDomain: "agriweb-3be1b.firebaseapp.com",
+  databaseURL: "https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "agriweb-3be1b",
+  storageBucket: "agriweb-3be1b.firebasestorage.app",
+  messagingSenderId: "965635086586",
+  appId: "1:965635086586:web:3dfb3b4be102195adb1143",
+  measurementId: "G-4V6MYGBVPM"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+let schemeList = document.getElementById("schemeList");
+
+firebase.database().ref("schemes").on("value", snapshot => {
+  schemeList.innerHTML = "";
+
+  snapshot.forEach(child => {
+    let s = child.val();
+    let id = child.key;
+
+     schemeList.innerHTML += `
+      <div class="scheme-card">
+        <div class="scheme-title">${s.title}</div>
+        <div class="scheme-desc">${s.shortDesc}</div>
+        <a href="${s.link}" target="_blank" style="text-decoration:none;">
+          <button class="apply-btn">View Official Website</button>
+        </a>
+      </div>
+    `;
+  });
+});
+
+function viewDetails(id) {
+  window.location.href = "scheme_details.html?id=" + id;
+}
+
+</script>
+
+<script>
+function viewDetails(id) {
+  window.location.href = "scheme_details.html?id=" + id;
+}
+</script>
+{% include 'chatbot.html' %}
+</body>
+</html>

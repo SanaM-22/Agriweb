@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account - AgriWeb</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root { 
+      --primary-green: #1b5e20; 
+      --accent-green: #2e7d32;
+      --bg-light: #f4f7f4; 
+    }
+
+    body, html { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg-light); 
+    }
+
+    /* NAVBAR*/
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(90deg, #1b5e20, #2e7d32);
+        padding: 12px 22px;
+        box-shadow: 0 3px 14px rgba(0,0,0,0.25);
+    }
+
+    .nav-left i { font-size: 22px; color: white; }
+
+    .nav-center a, .nav-right a {
+        color: white;
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: color 0.3s;
+    }
+
+    .nav-center a:hover, .nav-right a:hover { color: #81c784; }
+
+    /* LAYOUT */
+    .main-wrapper { 
+      max-width: 1000px; 
+      margin: 40px auto; 
+      display: flex; 
+      gap: 20px; 
+      padding: 0 20px; 
+    }
+
+    .sidebar { 
+      width: 250px; 
+      background: white; 
+      border-radius: 8px; 
+      padding: 15px 0; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+      height: fit-content;
+    }
+
+    .sidebar-item { 
+      padding: 15px 25px; 
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+      color: #555; 
+      transition: 0.3s; 
+    }
+
+    .sidebar-item.active { 
+      background: #e8f5e9; 
+      color: var(--primary-green); 
+      border-right: 4px solid var(--primary-green); 
+      font-weight: bold; 
+    }
+
+    .content-area { 
+      flex: 1; 
+      background: white; 
+      border-radius: 8px; 
+      padding: 30px; 
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08); 
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    h2 { color: var(--primary-green); margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+    /* FORM STYLES */
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #666; font-weight: 600; }
+    .form-group input, .form-group textarea { 
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; 
+    }
+
+    .btn-save { 
+      background: var(--accent-green); 
+      color: white; border: none; 
+      padding: 12px 25px; border-radius: 5px; 
+      cursor: pointer; font-weight: bold; width: 100%; 
+      margin-top: 10px;
+    }
+
+    .order-card { 
+      border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 10px; 
+      display: flex; justify-content: space-between; align-items: center; 
+    }
+
+    @media (max-width: 768px) { .main-wrapper { flex-direction: column; } .sidebar { width: 100%; } }
+  </style>
+</head>
+<body>
+
+ <nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme" class="active">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+  <div class="main-wrapper">
+    <div class="sidebar">
+      <div class="sidebar-item active" onclick="switchTab(this, 'edit-profile')">
+        <i class="fa-solid fa-user-pen"></i> Edit Profile
+      </div>
+      <div class="sidebar-item" onclick="switchTab(this, 'my-orders')">
+        <i class="fa-solid fa-bag-shopping"></i> My Orders
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div id="edit-profile" class="view-section active">
+        <h2>Account Settings</h2>
+        <form id="profileForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="phoneNumber" placeholder="Enter phone number">
+          </div>
+          <div class="form-group">
+            <label>Full Address</label>
+            <textarea id="address" rows="3" placeholder="Enter shipping address"></textarea>
+          </div>
+          <button type="submit" class="btn-save">Update Profile</button>
+        </form>
+      </div>
+
+      <div id="my-orders" class="view-section">
+        <h2>Order History</h2>
+        <div id="orders-list">
+          <p style="color: #888;">No recent orders found.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+    // Your Firebase configuration
+    const firebaseConfig = {
+  apiKey: "AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+  authDomain: "agriweb-3be1b.firebaseapp.com",
+  databaseURL: "https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "agriweb-3be1b",
+  storageBucket: "agriweb-3be1b.firebasestorage.app",
+  messagingSenderId: "965635086586",
+  appId: "1:965635086586:web:3dfb3b4be102195adb1143",
+  measurementId: "G-4V6MYGBVPM"
+};
+
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Get username from localStorage (saved during login)
+    const username = localStorage.getItem("agri_user");
+
+    if (!username) {
+        window.location.href = "/login";
+    }
+
+    // Function to switch between "Edit Profile" and "My Orders"
+    window.switchTab = (element, sectionId) => {
+      document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+
+      document.querySelectorAll('.view-section').forEach(section => section.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+
+      if(sectionId === 'my-orders') loadOrders();
+    };
+
+    // Load initial profile data
+    async function loadProfile() {
+      const snapshot = await get(ref(db, "users_agriwebsite/" + username));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('fullName').value = data.fullName || "";
+        document.getElementById('phoneNumber').value = data.phone || "";
+        document.getElementById('address').value = data.address || "";
+      }
+    }
+
+    // Update profile data
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const updates = {
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phoneNumber').value,
+        address: document.getElementById('address').value
+      };
+
+      try {
+        await update(ref(db, "users_agriwebsite/" + username), updates);
+        alert("Profile updated successfully!");
+      } catch (err) {
+        alert("Update failed: " + err.message);
+      }
+    });
+
+    // Load orders logic
+    async function loadOrders() {
+      const ordersContainer = document.getElementById('orders-list');
+      const snapshot = await get(ref(db, "orders/" + username));
+      
+      if (!snapshot.exists()) {
+        ordersContainer.innerHTML = "<p>You haven't placed any orders yet.</p>";
+        return;
+      }
+
+      ordersContainer.innerHTML = "";
+      snapshot.forEach(child => {
+        const order = child.val();
+        ordersContainer.innerHTML += `
+          <div class="order-card">
+            <div>
+              <strong style="color:#1b5e20;">${order.itemName}</strong><br>
+              <small>Price: ₹${order.totalPrice}</small>
+            </div>
+            <div style="background:#e8f5e9; color:#2e7d32; padding:5px 10px; border-radius:15px; font-size:12px; font-weight:bold;">
+              Confirmed
+            </div>
+          </div>`;
+      });
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

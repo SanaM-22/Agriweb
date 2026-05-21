@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Cart</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f7f4;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:linear-gradient(90deg,#0f3d2e,#1b5e20,#0f3d2e);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 28px;
+color:white;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin:0 12px;
+font-weight:600;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.cart-link{
+position:relative;
+font-size:20px;
+color:white;
+}
+
+.cart-count{
+position:absolute;
+top:-8px;
+right:-10px;
+background:red;
+color:white;
+font-size:11px;
+padding:2px 6px;
+border-radius:50%;
+}
+
+/* CART */
+
+.cart-container{
+max-width:900px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 6px 25px rgba(0,0,0,0.15);
+}
+
+.cart-title{
+font-size:1.8rem;
+color:#1b5e20;
+margin-bottom:20px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:15px 0;
+border-bottom:1px solid #eee;
+}
+
+.cart-left{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.cart-img{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.cart-name{
+font-weight:bold;
+color:#2e7d32;
+}
+
+.qty-box{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.qty-btn{
+background:#2e7d32;
+color:white;
+border:none;
+width:28px;
+height:28px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.remove-btn{
+background:#e53935;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.total-box{
+text-align:right;
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+.checkout-btn{
+width:100%;
+padding:14px;
+margin-top:20px;
+background:linear-gradient(90deg,#2e7d32,#66bb6a);
+color:white;
+border:none;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* QR SECTION */
+
+.qr-section{
+text-align:center;
+margin-top:30px;
+display:none;
+}
+
+.pay-btn{
+margin-top:15px;
+padding:10px 20px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.empty{
+text-align:center;
+color:#777;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/" class="active">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<!-- CART -->
+
+<div class="cart-container">
+
+<div class="cart-title">🛒 My Cart</div>
+
+<div id="cartItems"></div>
+
+<div class="total-box">
+Total: ₹<span id="cartTotal">0</span>
+</div>
+
+<button class="checkout-btn" onclick="showQR()">
+Pay for All Items
+</button>
+
+<!-- QR PAYMENT -->
+
+<div class="qr-section" id="qrSection">
+
+<h3>Scan QR Code to Pay</h3>
+
+<img src="{{ url_for('static', filename='qr_code.jpeg') }}" width="220">
+
+<p id="payAmount"></p>
+
+
+
+</div>
+
+</div>
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.3.0/firebase-database-compat.js"></script>
+
+<script>
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+
+apiKey:"AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+databaseURL:"https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+projectId:"agriweb-3be1b"
+
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+/* USER */
+
+const username = localStorage.getItem("agri_user");
+
+/* CART DATA */
+
+let cart = JSON.parse(localStorage.getItem("agri_cart")) || [];
+
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+
+/* DISPLAY CART */
+
+function displayCart(){
+
+cartItems.innerHTML="";
+let total=0;
+
+if(cart.length===0){
+
+cartItems.innerHTML="<div class='empty'>Your cart is empty</div>";
+cartTotal.innerText="0";
+updateCartCount();
+return;
+
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.qty;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div class="cart-left">
+
+<img src="${item.image}" class="cart-img">
+
+<div>
+<div class="cart-name">${item.name}</div>
+₹${item.price}
+</div>
+
+</div>
+
+<div class="qty-box">
+
+<button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
+<span>${item.qty}</span>
+<button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+
+</div>
+
+<button class="remove-btn" onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+cartTotal.innerText = total;
+
+updateCartCount();
+
+}
+
+/* UPDATE CART COUNT */
+
+function updateCartCount(){
+
+let count=0;
+
+cart.forEach(item=>{
+count += item.qty;
+});
+
+document.getElementById("cartCount").innerText=count;
+
+}
+
+/* CHANGE QUANTITY */
+
+function changeQty(i,val){
+
+cart[i].qty += val;
+
+if(cart[i].qty < 1){
+cart[i].qty = 1;
+}
+
+localStorage.setItem("agri_cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+/* REMOVE ITEM */
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+localStorage.setItem("agri_cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+/* SHOW QR */
+
+function showQR(){
+
+if(cart.length===0){
+alert("Cart is empty");
+return;
+}
+
+let total=0;
+
+cart.forEach(item=>{
+total += item.price * item.qty;
+});
+
+document.getElementById("payAmount").innerText="Amount: ₹"+total;
+
+document.getElementById("qrSection").style.display="block";
+
+}
+
+/* CONFIRM PAYMENT */
+
+async function confirmPayment(){
+
+for(const item of cart){
+
+const orderRef=db.ref("orders/"+username).push();
+
+await orderRef.set({
+
+itemName:item.name,
+totalPrice:item.price * item.qty,
+quantity:item.qty,
+image:item.image,
+date:new Date().toLocaleDateString()
+
+});
+
+}
+
+localStorage.removeItem("agri_cart");
+
+alert("Payment Successful! Order Placed");
+
+window.location.href="/profile";
+
+}
+
+/* INITIAL LOAD */
+
+displayCart();
+
+</script>
+
+</body>
+</html>

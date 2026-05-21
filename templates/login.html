@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture Login</title>
+
+<style>
+    * {
+  box-sizing: border-box;
+}
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to bottom, #e6f7e6, #c2e0c6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-container {
+        background-color: #ffffff;
+        padding: 40px 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        width: 350px;
+    }
+
+    .login-container h2 {
+        text-align: center;
+        color: #2e7d32;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 10px 0 20px 0;
+        border: 1px solid #a5d6a7;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .login-container input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background-color: #43a047;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .login-container input[type="submit"]:hover {
+        background-color: #2e7d32;
+    }
+
+    .login-container .forgot-password {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #388e3c;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Login to Agriculture Website</h2>
+
+    <form id="loginForm">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="submit" value="Login">
+    </form>
+
+    <a href="/signup" class="forgot-password">Register</a>
+</div>
+
+<!-- Firebase + Flask integration -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+  authDomain: "agriweb-3be1b.firebaseapp.com",
+  databaseURL: "https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "agriweb-3be1b",
+  storageBucket: "agriweb-3be1b.firebasestorage.app",
+  messagingSenderId: "965635086586",
+  appId: "1:965635086586:web:3dfb3b4be102195adb1143",
+  measurementId: "G-4V6MYGBVPM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const username = e.target.username.value;
+    const password = e.target.password.value;
+
+    const userRef = ref(db, "users_agriwebsite/" + username);
+
+    try {
+        const snapshot = await get(userRef);
+
+        if (!snapshot.exists()) {
+            alert("User not found");
+            return;
+        }
+
+        const userData = snapshot.val();
+
+        if (password !== userData.password) {
+            alert("Wrong password");
+            return;
+        }
+
+        // 🔑 Tell Flask that user is logged in
+        await fetch("/firebase-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username })
+        });
+
+         
+        
+
+
+
+
+if (userData.password === password) {
+    // THIS LINE IS THE KEY: It must be BEFORE the redirect
+    localStorage.setItem("agri_user", username);
+    
+    alert("Login successful");
+    window.location.href = "/"; 
+}
+
+
+
+
+
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriWeb | Smart Farming Platform</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4faf4;
+color:#2d3a2d;
+}
+
+/* NAVBAR */
+
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+.navbar{
+background:#1b5e20;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 40px;
+color:white;
+}
+
+.nav-center a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+}
+
+.nav-center a:hover{
+color:#a5d6a7;
+}
+
+.nav-right{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:40px;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.hero-video{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:80%;
+height:90%;
+object-fit:cover;
+border-radius:15px;
+z-index:0;
+}
+
+.hero-overlay{
+position:absolute;
+top:5%;
+left:10%;
+width:80%;
+height:90%;
+background:rgba(0,0,0,0.55);
+z-index:1;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:650px;
+}
+
+.hero-content h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero-content p{
+font-size:18px;
+line-height:1.6;
+}
+
+/* FEATURES */
+
+.features{
+padding:80px 40px;
+text-align:center;
+}
+
+.features h2{
+font-size:32px;
+margin-bottom:40px;
+color:#1b5e20;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+max-width:1100px;
+margin:auto;
+}
+
+.feature-card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-card i{
+font-size:35px;
+color:#2e7d32;
+margin-bottom:15px;
+}
+
+/* SMART SECTION */
+
+.smart-section{
+padding:70px 40px;
+max-width:1100px;
+margin:auto;
+}
+
+.smart-section h2{
+text-align:center;
+margin-bottom:50px;
+color:#1b5e20;
+}
+
+/* SMART CARD */
+
+.smart-card{
+display:flex;
+align-items:center;
+gap:40px;
+margin-bottom:40px;
+background:white;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+overflow:hidden;
+height:220px; /* SAME HEIGHT FOR ALL CARDS */
+}
+
+/* REVERSE CARD */
+
+.smart-card.reverse{
+flex-direction:row-reverse;
+}
+
+/* IMAGE */
+
+.smart-image{
+flex:1;
+height:100%;
+}
+
+.smart-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* CONTENT */
+
+.smart-content{
+flex:1;
+padding:20px;
+}
+
+.smart-content h3{
+color:#1b5e20;
+margin-bottom:10px;
+font-size:22px;
+}
+
+.smart-content p{
+font-size:14px;
+line-height:1.6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.smart-card{
+flex-direction:column;
+height:auto;
+}
+
+.smart-card.reverse{
+flex-direction:column;
+}
+
+.smart-image{
+width:100%;
+height:200px;
+}
+
+.hero{
+height:auto;
+}
+
+.hero-content h1{
+font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+<a href="/cart"><i class="fa-solid fa-cart-shopping"></i></a>
+<a href="/profile"><i class="fa-solid fa-circle-user"></i></a>
+<a href="/logout">Logout</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<video autoplay muted loop playsinline class="hero-video">
+<source src="{{ url_for('static', filename='video.mp4') }}" type="video/mp4">
+</video>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+<h1>Grow Smarter, Not Harder</h1>
+<p>
+“Smart agriculture combines technology, knowledge, and sustainability to protect crops and support farmers. By detecting plant diseases early and providing the right information at the right time, we can build a stronger and more resilient agricultural future.”
+</p>
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<h2>Our Agriculture Services</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<i class="fa-solid fa-leaf"></i>
+<h3>Disease Detection</h3>
+<p>Identify plant diseases using AI technology.</p>
+</div>
+
+<div class="feature-card">
+<i class="fa-solid fa-store"></i>
+<h3>Marketplace</h3>
+<p>Purchase farming essentials easily online.</p>
+</div>
+
+<div class="feature-card">
+<i class="fa-solid fa-book"></i>
+<h3>Farming Journal</h3>
+<p>Track crop activities and farming records.</p>
+</div>
+
+<div class="feature-card">
+<i class="fa-solid fa-building-columns"></i>
+<h3>Govt Schemes</h3>
+<p>Explore agriculture schemes for farmers.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SMART FARMING SUPPORT -->
+
+<section class="smart-section">
+
+
+<div class="smart-card">
+<div class="smart-image">
+<img src="/static/images/img1.jpg">
+</div>
+<div class="smart-content">
+<h3>Organic Farming</h3>
+<p>Organic Farming is a sustainable agricultural method that relies on natural fertilizers, compost, and biological pest control instead of chemical fertilizers and pesticides. It helps maintain soil fertility, protects the environment, and produces healthier crops. Organic farming also promotes biodiversity and ensures long-term agricultural sustainability.</p>
+</div>
+</div>
+
+<div class="smart-card reverse">
+<div class="smart-image">
+<img src="/static/images/img2.jpg">
+</div>
+<div class="smart-content">
+<h3>Balcony Garden</h3>
+<p>A balcony garden is a small garden created on the balcony of an apartment or house using pots, containers, or hanging planters. It allows people living in urban areas to grow plants, vegetables, herbs, and flowers even with limited space. Balcony gardening helps improve air quality, adds natural beauty to the home, and provides fresh organic produce. With proper sunlight, watering, and good soil, a balcony garden can be an easy and sustainable way to practice urban farming.</p>
+</div>
+</div>
+
+<div class="smart-card">
+<div class="smart-image">
+<img src="/static/images/img3.jpg">
+</div>
+<div class="smart-content">
+<h3>Rooftop Vegetable Garden</h3>
+<p>A rooftop vegetable garden is the practice of growing vegetables and plants on the roof of a building using containers, raised beds, or grow bags. It is an effective method of urban farming that utilizes unused rooftop space to produce fresh and organic vegetables. Rooftop gardens help reduce heat in buildings, improve air quality, and promote sustainable living in cities. With proper sunlight, soil, watering systems, and care, many vegetables like tomatoes, spinach, and herbs can be successfully grown on rooftops.</p>
+</div>
+</div>
+
+<div class="smart-card reverse">
+<div class="smart-image">
+<img src="/static/images/img4.jpg">
+</div>
+<div class="smart-content">
+<h3>Smart Farming with Drones</h3>
+<p>Smart farming with agricultural drones uses advanced technology to improve crop monitoring and farm management. Drones can fly over large fields to spray fertilizers, pesticides, or water evenly and efficiently. They also help farmers monitor crop health, detect diseases early, and analyze field conditions using cameras and sensors. This technology saves time, reduces labor, and increases productivity, making farming more efficient and sustainable.</p>
+</div>
+</div>
+
+</section>
+{% include 'chatbot.html' %}
+
+</body>
+</html>

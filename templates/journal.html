@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plant Disease Journal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4faf4;
+}
+
+/* NAVBAR */
+/* LEFT ICON */
+.nav-left i {
+    font-size: 24px;
+    color: #e8f5e9;
+    cursor: pointer;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.nav-left i:hover {
+    color: #81c784;
+    transform: scale(1.12);
+}
+
+.navbar{
+background:#1b5e20;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 40px;
+color:white;
+}
+
+.nav-center a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+}
+
+.nav-center a:hover{
+color:#a5d6a7;
+}
+
+.nav-right{
+display:flex;
+gap:20px;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+padding:30px;
+}
+
+.title h1{
+color:#1b5e20;
+}
+
+/* PLANT CARDS */
+.plant-list{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.plant-card{
+width:140px;
+background:white;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+cursor:pointer;
+text-align:center;
+transition:0.3s;
+overflow:hidden;
+}
+
+.plant-card:hover{
+transform:translateY(-8px);
+}
+
+.plant-card img{
+width:100%;
+height:100px;
+object-fit:cover;
+}
+
+.plant-card p{
+margin:10px 0;
+font-weight:bold;
+color:#2e7d32;
+}
+
+/* ACTIVE CARD */
+.plant-card.active{
+background:#2e7d32;
+}
+
+.plant-card.active p{
+color:white;
+}
+
+/* DISEASE CARDS */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+padding:20px 40px 60px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card-content h3{
+color:#2e7d32;
+}
+
+.card-content p{
+font-size:14px;
+color:#555;
+margin:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+<a href="/cart"><i class="fa-solid fa-cart-shopping"></i></a>
+<a href="/profile"><i class="fa-solid fa-circle-user"></i></a>
+<a href="/logout">Logout</a>
+</div>
+
+</nav>
+
+<!-- TITLE -->
+<div class="title">
+<h1>🌿 Plant Disease Journal</h1>
+<p>Select a plant to view its diseases</p>
+</div>
+
+<!-- PLANT CARDS -->
+<div class="plant-list">
+
+<div class="plant-card" onclick="showPlant('tomato', event)">
+<img src="static/images/tomato.jpg">
+<p>Tomato</p>
+</div>
+
+<div class="plant-card" onclick="showPlant('corn', event)">
+<img src="static/images/corn.jpg">
+<p>Corn</p>
+</div>
+
+<div class="plant-card" onclick="showPlant('pepper', event)">
+<img src="static/images/bellpepper.jfif">
+<p>BellPepper</p>
+</div>
+
+<div class="plant-card" onclick="showPlant('potato', event)">
+<img src="static/images/potato.jpg">
+<p>Potato</p>
+</div>
+
+<div class="plant-card" onclick="showPlant('grape', event)">
+<img src="static/images/grape.jpg">
+<p>Grape</p>
+</div>
+
+</div>
+
+<!-- DISEASE DISPLAY -->
+<div class="container" id="diseaseContainer"></div>
+
+<script>
+
+const data = {
+
+/* TOMATO - 5 DISEASES */
+tomato: [
+  {
+name:"Early Blight",
+img:"/static/images/tomatoearlyblight.jfif",
+type:"Fungal",
+desc:"Brown circular spots with concentric rings on older leaves. Common in warm humid conditions."
+},
+{
+name:"Late Blight",
+img:"/static/images/tomatolateblight.jfif",
+type:"Fungal",
+desc:"Dark, water-soaked patches that spread rapidly, especially in wet climates."
+},
+{
+name:"Leaf Mold",
+img:"/static/images/tomatoleafmold.jfif",
+type:"Fungal",
+desc:"Yellow spots on upper surface and gray mold underneath leaves."
+},
+{
+name:"Septoria Leaf Spot",
+img:"/static/images/tomatoseptorialeafspot.jfif",
+type:"Fungal",
+desc:"Small round spots with dark borders, leading to leaf drop."
+},
+{
+name:"Bacterial Spot",
+img:"/static/images/tomatobacterialspot.jfif",
+type:"Bacterial",
+desc:"Dark greasy spots on leaves and fruits causing yield loss."
+},
+
+
+{
+name:"Spider Mites",
+img:"/static/images/tomatospidermites.jfif",
+type:"Pest (Mite)",
+desc:"Tiny sap-sucking mites that cause yellow speckling and webbing on tomato leaves, leading to drying and reduced plant growth."
+},
+{
+name:"Target Spot",
+img:"/static/images/tomatotargetspot.jfif",
+type:"Fungal",
+desc:"Causes circular brown spots with concentric rings on leaves, leading to premature leaf drop and reduced yield."
+},
+{
+name:"Tomato Mosaic virus",
+img:"/static/images/Tomatomosaicvirus.jfif",
+type:"Viral",
+desc:"Causes mottled yellow-green patterns on leaves, leaf curling, and stunted growth in tomato plants."
+}
+],
+
+/* CORN */
+corn: [
+{
+name:"Leaf Blight",
+img:"/static/images/cornleafblight.jfif",
+type:"Fungal",
+desc:"Long cigar-shaped lesions reducing photosynthesis."
+},
+{
+name:"Cercospora Leaf spot",
+img:"/static/images/corncercospora.jfif",
+type:"Fungal",
+desc:"Causes small, elongated gray to tan spots with dark borders on corn leaves, leading to reduced photosynthesis and plant vigor."
+},
+{
+name:"Common Smut",
+img:"/static/images/corncommonrust.jfif",
+type:"Fungal",
+desc:"Causes reddish-brown pustules on corn leaves that can reduce photosynthesis and weaken plant growth."
+}
+],
+
+/* PEPPER */
+pepper: [
+{
+name:"Bacterial Spot",
+img:"/static/images/bellpepperbacterialleafspot.jpg",
+type:"Bacterial",
+desc:"Water-soaked spots turning dark and rough."
+},
+{
+name:"Anthracnose",
+img:"/static/images/bellpepperanthracnose.jfif",
+type:"Fungal",
+desc:"Sunken spots on fruits with concentric rings."
+},
+{
+name:"Mosaic Virus",
+img:"/static/images/bellpeppermosaicvirus.jfif",
+type:"Viral",
+desc:"Causes mottled light and dark green patterns on leaves, along with leaf distortion and stunted plant growth."
+},
+{
+name:"Phytophthora Blight",
+img:"/static/images/bellpepperphytophthorablight.jpg",
+type:"Oomycete",
+desc:"Causes dark, water-soaked lesions on leaves and stems, leading to wilting, fruit rot, and rapid plant collapse."
+}
+],
+
+/* POTATO */
+potato: [
+{
+name:"Late Blight",
+img:"/static/images/potatolateblight.jfif",
+type:"Fungal",
+desc:"Rapidly spreading dark lesions on leaves and stems."
+},
+{
+name:"Early Blight",
+img:"/static/images/potatoearlyblight.jfif",
+type:"Fungal",
+desc:"Target-like spots on older leaves."
+}
+],
+
+/* GRAPE */
+grape: [
+{
+name:"Downy Mildew",
+img:"/static/images/grapedownmildew.jfif",
+type:"Fungal",
+desc:"Yellow patches on top and white fungus underneath."
+},
+{
+name:"Powdery Mildew",
+img:"/static/images/grapepowderymildew.jpg",
+type:"Fungal",
+desc:"White powdery coating on leaves and grapes."
+},
+{
+name:"Bacterial Spot",
+img:"/static/images/grapebacterialleafspot.jfif",
+type:"Bacterial",
+desc:"Causes small water-soaked spots on leaves that turn dark and may lead to yellowing and leaf drop."
+},
+{
+name:"Black Measles",
+img:"/static/images/grapeesca(Black Measles).jfif",
+type:"Fungal",
+desc:"Causes dark streaks in wood and “tiger-stripe” patterns on leaves, leading to leaf scorch and vine decline."
+},
+{
+name:"Black rot",
+img:"/static/images/grapeblackrot.jfif",
+type:"Fungal",
+desc:"Causes small brown leaf spots with dark borders that enlarge and lead to leaf blight and fruit rot."
+},
+]
+
+};
+
+/* FUNCTION */
+function showPlant(plant, event){
+
+const container = document.getElementById("diseaseContainer");
+container.innerHTML = "";
+
+/* REMOVE ACTIVE */
+document.querySelectorAll(".plant-card").forEach(card=>{
+card.classList.remove("active");
+});
+
+/* ADD ACTIVE */
+event.currentTarget.classList.add("active");
+
+/* LOAD DATA */
+data[plant].forEach(d => {
+
+container.innerHTML += `
+<div class="card">
+<img src="${d.img}">
+<div class="card-content">
+<h3>${d.name}</h3>
+<p><strong>Type:</strong> ${d.type}</p>
+<p>${d.desc}</p>
+</div>
+</div>
+`;
+
+});
+
+}
+
+</script>
+{% include 'chatbot.html' %}
+</body>
+</html>

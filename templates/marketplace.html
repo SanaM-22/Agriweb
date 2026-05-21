@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:'Roboto',Arial,sans-serif;
+background:linear-gradient(135deg,#f1fff6 20%,#f6f9ff 100%);
+}
+
+.marketplace-header{
+color:#2e7d32;
+font-weight:800;
+font-size:2.1rem;
+margin-top:20px;
+text-align:center;
+}
+
+/* NAVBAR */
+
+.nav-left i{
+font-size:24px;
+color:#e8f5e9;
+cursor:pointer;
+}
+
+.navbar{
+background:linear-gradient(90deg,#0f3d2e,#1b5e20,#0f3d2e);
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+padding:14px 28px;
+box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+
+.nav-center a,.nav-right a{
+color:#f1f8f4;
+text-decoration:none;
+margin:0 16px;
+font-weight:600;
+}
+
+.nav-center a.active{
+border-bottom:2px solid #81c784;
+}
+
+/* SEARCH */
+
+.searchbar-container{
+max-width:600px;
+margin:18px auto;
+display:flex;
+}
+
+.search-input{
+width:100%;
+padding:12px;
+font-size:1.1rem;
+border:2px solid #357a38;
+border-radius:8px 0 0 8px;
+outline:none;
+}
+
+.search-btn{
+padding:12px 24px;
+background:linear-gradient(90deg,#43a047,#8bc34a);
+border:none;
+color:#fff;
+border-radius:0 8px 8px 0;
+cursor:pointer;
+}
+
+/* CATEGORIES */
+
+.category-tabs{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin:20px auto;
+}
+
+.category-tab{
+border:2px solid #43a047;
+padding:8px 18px;
+border-radius:25px;
+cursor:pointer;
+font-weight:600;
+background:#fff;
+}
+
+.category-tab.active{
+background:linear-gradient(90deg,#43a047,#8bc34a);
+color:#fff;
+}
+
+/* PRODUCTS */
+
+.product-list{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+max-width:1300px;
+margin:30px auto;
+}
+
+.product-card{
+background:#fff;
+width:260px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 6px 32px #43a04720;
+}
+
+.product-img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.product-info{
+padding:18px;
+}
+
+.product-title{
+font-size:1.2rem;
+font-weight:bold;
+color:#377d3c;
+}
+
+.product-desc{
+color:#4e6768;
+}
+
+.product-price{
+color:#43a047;
+font-weight:bold;
+margin-top:8px;
+}
+
+/* BUTTONS */
+
+.buy-btn{
+width:100%;
+padding:12px 0;
+margin-top:12px;
+background:linear-gradient(90deg,#63b447,#7fd14f);
+border:none;
+border-radius:12px;
+color:white;
+font-size:1.05rem;
+font-weight:600;
+cursor:pointer;
+}
+
+.cart-btn{
+width:100%;
+padding:12px 0;
+margin-top:8px;
+background:#ff9800;
+border:none;
+border-radius:12px;
+color:white;
+font-size:1.05rem;
+font-weight:600;
+cursor:pointer;
+}
+
+.empty-msg{
+text-align:center;
+margin-top:40px;
+color:#2e4c1f;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="nav-left">
+<a href="/weather"><i class="fa-solid fa-cloud-sun"></i></a>
+</div>
+
+<div class="nav-center">
+<a href="/">Home</a>
+<a href="/marketplace" class="active">Marketplace</a>
+<a href="/calendar">Calendar</a>
+<a href="/journal">Journal</a>
+<a href="/sales">Sales</a>
+<a href="/govt_scheme">Govt Schemes</a>
+<a href="/leaf-disease">Leaf Disease</a>
+</div>
+
+<div class="nav-right">
+
+<a href="/cart" title="Cart">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="/profile" title="Profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="marketplace-header">🛒 Marketplace</div>
+
+<!-- SEARCH -->
+
+<div class="searchbar-container">
+<input id="searchInput" class="search-input" placeholder="Search products...">
+<button class="search-btn" onclick="applyFilter()">🔍</button>
+</div>
+
+<!-- CATEGORY -->
+
+<div class="category-tabs">
+<div class="category-tab active" onclick="filterCategory(this,'all')">All</div>
+<div class="category-tab" onclick="filterCategory(this,'pesticides')">🧪Pesticides</div>
+<div class="category-tab" onclick="filterCategory(this,'fertilizers')">🌱Fertilizers</div>
+<div class="category-tab" onclick="filterCategory(this,'seeds')">🌰Seeds</div>
+<div class="category-tab" onclick="filterCategory(this,'tools & machinery')">🔧Tools & Machinery</div>
+</div>
+
+<div id="productList" class="product-list"></div>
+<div id="emptyMsg" class="empty-msg"></div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+const firebaseConfig = {
+apiKey:"AIzaSyAbs1y-_fr_ye9nZ9t30Yyv74-Wa81urss",
+databaseURL:"https://agriweb-3be1b-default-rtdb.europe-west1.firebasedatabase.app",
+projectId:"agriweb-3be1b"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const productList = document.getElementById("productList");
+const emptyMsg = document.getElementById("emptyMsg");
+const searchInput = document.getElementById("searchInput");
+
+let allProducts=[];
+let currentCategory="all";
+
+/* LOAD PRODUCTS */
+
+async function loadProducts(){
+
+const snap = await get(ref(db,"marketplace"));
+
+if(!snap.exists()){
+emptyMsg.textContent="No products available";
+return;
+}
+
+allProducts = Object.values(snap.val()).map(p=>({
+
+name:p.name,
+price:p.price,
+desc:p.desc,
+image:p.image || p.imageUrl || p.img || "/static/images/default.jpg",
+category:(p.category || "").toLowerCase()
+
+}));
+
+displayProducts(allProducts);
+
+}
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(list){
+
+productList.innerHTML="";
+
+if(!list.length){
+emptyMsg.textContent="No products found";
+return;
+}
+
+emptyMsg.textContent="";
+
+list.forEach(p=>{
+
+productList.innerHTML += `
+
+<div class="product-card">
+
+<img class="product-img" src="${p.image}">
+
+<div class="product-info">
+
+<div class="product-title">${p.name}</div>
+
+<div class="product-desc">${p.desc}</div>
+
+<div class="product-price">₹${p.price}</div>
+
+<button class="buy-btn"
+onclick="goBill('${p.name}','${p.price}','${p.image}')">
+Buy Now
+</button>
+
+<button class="cart-btn"
+onclick="addToCart('${p.name}','${p.price}','${p.image}')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* BILL REDIRECT */
+
+window.goBill = (name,price,image)=>{
+
+window.location.href =
+`/bill?name=${encodeURIComponent(name)}&price=${price}&image=${encodeURIComponent(image)}`;
+
+};
+
+/* ADD TO CART */
+
+window.addToCart = function(name,price,image){
+
+let cart = JSON.parse(localStorage.getItem("agri_cart")) || [];
+
+let existing = cart.find(i=>i.name===name);
+
+if(existing){
+
+existing.qty +=1;
+
+}else{
+
+cart.push({
+name:name,
+price:price,
+image:image,
+qty:1
+});
+
+}
+
+localStorage.setItem("agri_cart",JSON.stringify(cart));
+
+alert(name + " added to cart");
+
+};
+
+/* FILTER CATEGORY */
+
+window.filterCategory=function(el,cat){
+
+currentCategory=cat.toLowerCase();
+
+document.querySelectorAll(".category-tab")
+.forEach(t=>t.classList.remove("active"));
+
+el.classList.add("active");
+
+applyFilter();
+
+};
+
+/* SEARCH FILTER */
+
+window.applyFilter=function(){
+
+const term = searchInput.value.toLowerCase();
+
+const filtered = allProducts.filter(p=>{
+
+const matchCategory =
+currentCategory==="all" || p.category===currentCategory;
+
+const matchSearch =
+p.name.toLowerCase().includes(term) ||
+p.desc.toLowerCase().includes(term);
+
+return matchCategory && matchSearch;
+
+});
+
+displayProducts(filtered);
+
+};
+
+searchInput.addEventListener("input",applyFilter);
+
+loadProducts();
+
+</script>
+
+{% include 'chatbot.html' %}
+
+</body>
+</html>
